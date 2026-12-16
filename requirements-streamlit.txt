@@ -1,0 +1,4 @@
+# Optional dependencies for running the local Streamlit UI (streamlit run app.py)
+-r requirements.txt
+streamlit>=1.0.0
+streamlit-lottie>=0.0.5

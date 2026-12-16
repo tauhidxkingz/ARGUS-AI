@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARGUS AI | Multiverse Intelligence System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@400;500;700&family=Syncopate:wght@700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --cyan: #00f2fe;
+      --blue: #3b82f6;
+      --emerald: #10b981;
+      --amber: #eab308;
+      --bg-panel: rgba(15, 23, 42, 0.85);
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #00f2fe;
+      --glow-color: rgba(0, 242, 254, 0.6);
+      --top-lid: 48%;
+      --bot-lid: 48%;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(ellipse at center, #0a1128 0%, #030712 70%, #000000 100%);
+      color: var(--text-primary);
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 300px;
+      flex-shrink: 0;
+      background: rgba(2, 6, 23, 0.85);
+      border-right: 1px solid rgba(0, 242, 254, 0.2);
+      padding: 1.5rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .sidebar-brand {
+      color: var(--cyan);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    .sidebar-caption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: -0.4rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      color: var(--cyan);
+      width: fit-content;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      margin: 0.4rem 0;
+      width: 100%;
+    }
+
+    .swarm-heading {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0.2rem 0;
+      color: #e2e8f0;
+    }
+
+    .swarm-card {
+      position: relative;
+      background: var(--bg-panel);
+      border: 1px solid rgba(0, 242, 254, 0.3);
+      border-radius: 12px;
+      padding: 0.9rem 1.05rem;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.35s, box-shadow 0.35s;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .swarm-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 242, 254, 0.3), transparent);
+      animation: cardScan 3.5s infinite linear;
+    }
+
+    @keyframes cardScan {
+      0% { left: -100%; }
+      50% { left: 100%; }
+      100% { left: 100%; }
+    }
+
+    .swarm-card:hover {
+      transform: translateX(6px) scale(1.02);
+      border-color: var(--cyan);
+      box-shadow: 0 0 22px rgba(0, 242, 254, 0.4), inset 0 0 10px rgba(0, 242, 254, 0.2);
+    }
+
+    .agent-title {
+      color: var(--cyan);
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .agent-status-dot {
+      width: 9px;
+      height: 9px;
+      background-color: #34d399;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #34d399;
+      animation: pulseGlow 1.4s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.35; transform: scale(0.75); }
+      100% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .agent-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      padding: 2rem 2.5rem;
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Cyberpunk Eye Header */
+    @keyframes rotateIris { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes spinCW { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes spinCCW { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } }
+    @keyframes eyeScanMotion {
+      0% { transform: scale(1.05) translateX(-15px); }
+      50% { transform: scale(1.1) translateX(0px); }
+      100% { transform: scale(1.05) translateX(15px); }
+    }
+
+    .eye-container-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.4rem;
+    }
+
+    .eye-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .bb-eye-socket {
+      position: relative;
+      width: 115px;
+      height: 60px;
+      background: #020612;
+      border: 2px solid var(--border-color);
+      border-radius: 50% / 75% 75% 25% 25%;
+      box-shadow: 0 0 20px var(--glow-color), inset 0 0 10px rgba(0, 0, 0, 0.95);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .eyelid-shutter-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: var(--top-lid);
+      background: #030712;
+      border-bottom: 1.5px solid var(--border-color);
+      z-index: 20;
+      transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s ease;
+    }
+
+    .eyelid-shutter-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: var(--bot-lid);
+      background: #030712;
+      border-top: 1.5px solid var(--border-color);
+      z-index: 20;
+      transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s ease;
+    }
+
+    .multicolor-iris-wrapper {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .multicolor-iris-wrapper.scanning {
+      animation: eyeScanMotion 1.8s infinite ease-in-out alternate;
+    }
+
+    .rainbow-wheel {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: conic-gradient(
+        #e11d48 0deg 36deg,
+        #f97316 36deg 72deg,
+        #eab308 72deg 108deg,
+        #22c55e 108deg 144deg,
+        #06b6d4 144deg 180deg,
+        #3b82f6 180deg 216deg,
+        #a855f7 216deg 252deg,
+        #ec4899 252deg 288deg,
+        #00f2fe 288deg 324deg,
+        #e11d48 324deg 360deg
+      );
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.6), 0 0 12px rgba(0, 242, 254, 0.4);
+      animation: rotateIris 8s infinite linear;
+    }
+
+    .shard-inner-1 {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid #ffffff;
+      clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+      animation: spinCW 6s infinite linear;
+    }
+
+    .shard-inner-2 {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border: 1px dashed var(--cyan);
+      clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+      animation: spinCCW 3.5s infinite linear;
+    }
+
+    .center-pupil-dot {
+      position: relative;
+      width: 14px;
+      height: 14px;
+      background: radial-gradient(circle, #ffffff 0%, #00f2fe 70%, #020612 100%);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--cyan);
+      z-index: 5;
+    }
+
+    .brand-title-text {
+      font-family: 'Orbitron', 'Syncopate', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: 8px;
+      background: linear-gradient(135deg, #ffffff 0%, #00f2fe 50%, #3b82f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 25px rgba(0, 242, 254, 0.3);
+      margin: 0;
+    }
+
+    .brand-subtitle-text {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* Controls */
+    .input-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 1.2rem 0 0.5rem;
+      color: #e2e8f0;
+    }
+
+    .topic-input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .topic-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px rgba(0, 242, 254, 0.3);
+    }
+
+    .btn-primary {
+      margin-top: 0.9rem;
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #00f2fe 0%, #3b82f6 100%);
+      color: #020617;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px rgba(0, 242, 254, 0.55);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .banner {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    .banner-success {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .banner-warn {
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      color: #fde047;
+    }
+
+    .banner-error {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    /* Result Container */
+    .result-container {
+      margin-top: 1.5rem;
+      animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideUpFade {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 1rem 0;
+    }
+
+    .share-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .share-btn, .util-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #ffffff;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .share-btn:hover, .util-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .wa-btn { background-color: #25D366; }
+    .tw-btn { background-color: #1DA1F2; }
+    .li-btn { background-color: #0A66C2; }
+    .dl-btn { background: rgba(0, 242, 254, 0.18); border: 1px solid var(--cyan); color: var(--cyan); }
+    .rst-btn { background: rgba(148, 163, 184, 0.18); border: 1px solid rgba(148, 163, 184, 0.4); }
+
+    .glass-panel-report {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      border-radius: 14px;
+      padding: 1.6rem;
+      margin: 1rem 0 1.4rem;
+      line-height: 1.65;
+      animation: reportPulseGlow 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes reportPulseGlow {
+      0% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.4); }
+      100% { box-shadow: 0 0 32px rgba(0, 242, 254, 0.35); border-color: rgba(0, 242, 254, 0.7); }
+    }
+
+    .glass-panel-report h1, .glass-panel-report h2, .glass-panel-report h3 {
+      color: #00f2fe;
+      margin-top: 1.1rem;
+    }
+
+    .glass-panel-report a { color: #38bdf8; }
+
+    details.expander {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(0, 242, 254, 0.25);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    details.expander summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 0.9rem 0 0.6rem;
+    }
+
+    .tab-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(2, 6, 23, 0.7);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 242, 254, 0.12);
+    }
+
+    pre.log-box {
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      padding: 1rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #cbd5e1;
+      font-size: 0.86rem;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    /* Chat Follow-up */
+    .chat-box {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(0, 242, 254, 0.25);
+      border-radius: 12px;
+      padding: 1.1rem;
+      margin-top: 1rem;
+    }
+
+    .chat-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .chat-msg {
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .chat-user {
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      align-self: flex-end;
+      max-width: 85%;
+    }
+
+    .chat-assistant {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      align-self: flex-start;
+      max-width: 90%;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-form input {
+      flex: 1;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      background: rgba(2, 6, 23, 0.85);
+      color: #ffffff;
+      font-family: inherit;
+    }
+
+    .chat-form button {
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      border: 0;
+      background: var(--cyan);
+      color: #020617;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; border-right: 0; border-bottom: 1px solid rgba(0, 242, 254, 0.2); }
+      .main { padding: 1.4rem 1rem; }
+      .brand-title-text { font-size: 1.9rem; letter-spacing: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <h3 class="sidebar-brand">👁️ ARGUS AI CONTROL</h3>
+    <div class="sidebar-caption">Argus Engine v4.0 • Swarm Status: Active</div>
+    <div id="modeBadge" class="status-pill">Checking runtime...</div>
+    <hr class="divider" />
+    <div class="swarm-heading">🤖 Argus Agent Swarm</div>
+
+    <div class="swarm-card">
+      <div class="agent-title"><span class="agent-status-dot"></span> 🔍 Scout Agent</div>
+      <div class="agent-desc">Queries live web indexes &amp; payload endpoints.</div>
+    </div>
+    <div class="swarm-card">
+      <div class="agent-title"><span class="agent-status-dot"></span> 📖 Reader Agent</div>
+      <div class="agent-desc">Parses DOM contents and removes web noise.</div>
+    </div>
+    <div class="swarm-card">
+      <div class="agent-title"><span class="agent-status-dot"></span> ✍️ Synthesizer Agent</div>
+      <div class="agent-desc">Drafts structured executive reports.</div>
+    </div>
+    <div class="swarm-card">
+      <div class="agent-title"><span class="agent-status-dot"></span> 🕵️ Audit Agent</div>
+      <div class="agent-desc">Verifies report accuracy &amp; integrity.</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="eye-container-box">
+      <div class="eye-title-row">
+        <div class="bb-eye-socket">
+          <div class="eyelid-shutter-top"></div>
+          <div class="eyelid-shutter-bottom"></div>
+          <div id="irisWrapper" class="multicolor-iris-wrapper">
+            <div class="rainbow-wheel"></div>
+            <div class="shard-inner-1"></div>
+            <div class="shard-inner-2"></div>
+            <div class="center-pupil-dot"></div>
+          </div>
+        </div>
+        <h1 class="brand-title-text">ARGUS AI</h1>
+      </div>
+      <div id="statusLabel" class="brand-subtitle-text">MULTI-AGENT INTELLIGENCE MATRIX • AUTONOMOUS RUNTIME</div>
+    </header>
+
+    <hr class="divider" />
+
+    <label for="topicInput" class="input-label">🎯 Enter Research Target / Domain:</label>
+    <input
+      id="topicInput"
+      class="topic-input"
+      type="text"
+      placeholder="e.g., Post-Quantum Cryptography in Distributed Banking Networks"
+    />
+    <button id="executeBtn" class="btn-primary">🚀 Execute Argus AI Swarm</button>
+
+    <div id="alertBanner" class="banner hidden"></div>
+
+    <section id="resultContainer" class="result-container hidden">
+      <div id="successBanner" class="banner banner-success"></div>
+
+      <div class="action-bar">
+        <div class="share-container">
+          <span style="color:#94a3b8; font-size:0.9rem; font-weight:700;">📢 Share Report:</span>
+          <a id="waLink" target="_blank" rel="noopener" class="share-btn wa-btn">💬 WhatsApp</a>
+          <a id="twLink" target="_blank" rel="noopener" class="share-btn tw-btn">🐦 X / Twitter</a>
+          <a id="liLink" target="_blank" rel="noopener" class="share-btn li-btn">💼 LinkedIn</a>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="downloadBtn" class="util-btn dl-btn">📥 Export Report (.md)</button>
+          <button id="resetBtn" class="util-btn rst-btn">🔄 Reset System</button>
+        </div>
+      </div>
+
+      <div id="audioWrapper" class="hidden" style="margin: 0.8rem 0;">
+        <div style="font-weight:700; margin-bottom:6px;">🔊 Audio Executive Summary:</div>
+        <audio id="audioPlayer" controls style="width:100%;"></audio>
+      </div>
+
+      <div id="reportPanel" class="glass-panel-report"></div>
+
+      <details id="diagramExpander" class="expander" open>
+        <summary>📊 View Concept Architecture Diagram</summary>
+        <div id="mermaidBox" style="margin-top:1rem;"></div>
+      </details>
+
+      <details class="expander">
+        <summary>🛠️ View System Logs &amp; Audit Data</summary>
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="scout">Scout Logs</button>
+          <button class="tab-btn" data-tab="dom">Raw DOM</button>
+          <button class="tab-btn" data-tab="audit">Audit Review</button>
+        </div>
+        <pre id="logContent" class="log-box"></pre>
+      </details>
+
+      <div class="chat-box">
+        <h3 style="margin-top:0;">💬 Argus Q&amp;A Follow-up Assistant</h3>
+        <div id="chatMessages" class="chat-messages"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" placeholder="Ask a follow-up question..." />
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    if (window.mermaid) {
+      mermaid.initialize({ startOnLoad: false, theme: "dark" });
+    }
+
+    const root = document.documentElement;
+    const irisWrapper = document.getElementById("irisWrapper");
+    const statusLabel = document.getElementById("statusLabel");
+    const topicInput = document.getElementById("topicInput");
+    const executeBtn = document.getElementById("executeBtn");
+    const alertBanner = document.getElementById("alertBanner");
+    const resultContainer = document.getElementById("resultContainer");
+    const successBanner = document.getElementById("successBanner");
+    const reportPanel = document.getElementById("reportPanel");
+    const mermaidBox = document.getElementById("mermaidBox");
+    const logContent = document.getElementById("logContent");
+    const audioWrapper = document.getElementById("audioWrapper");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const modeBadge = document.getElementById("modeBadge");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+
+    let currentOutput = null;
+    let activeTab = "scout";
+
+    function setSystemState(state) {
+      irisWrapper.classList.remove("scanning");
+      if (state === "idle") {
+        root.style.setProperty("--top-lid", "48%");
+        root.style.setProperty("--bot-lid", "48%");
+        root.style.setProperty("--border-color", "#00f2fe");
+        root.style.setProperty("--glow-color", "rgba(0, 242, 254, 0.6)");
+        statusLabel.textContent = "MULTI-AGENT INTELLIGENCE MATRIX • AUTONOMOUS RUNTIME";
+      } else if (state === "typing") {
+        root.style.setProperty("--top-lid", "20%");
+        root.style.setProperty("--bot-lid", "20%");
+        root.style.setProperty("--border-color", "#eab308");
+        root.style.setProperty("--glow-color", "rgba(234, 179, 8, 0.7)");
+        statusLabel.textContent = "TARGET DATASTREAM ANALYZING...";
+      } else if (state === "searching") {
+        root.style.setProperty("--top-lid", "0%");
+        root.style.setProperty("--bot-lid", "0%");
+        root.style.setProperty("--border-color", "#3b82f6");
+        root.style.setProperty("--glow-color", "rgba(59, 130, 246, 0.8)");
+        irisWrapper.classList.add("scanning");
+        statusLabel.textContent = "MULTI-AGENT INTELLIGENCE SWARM EXECUTING...";
+      } else if (state === "complete") {
+        root.style.setProperty("--top-lid", "0%");
+        root.style.setProperty("--bot-lid", "0%");
+        root.style.setProperty("--border-color", "#10b981");
+        root.style.setProperty("--glow-color", "rgba(16, 185, 129, 0.8)");
+        statusLabel.textContent = "SYNTHESIS VERIFIED & COMPLETE";
+      }
+    }
+
+    function showBanner(msg, type = "warn") {
+      alertBanner.className = `banner banner-${type}`;
+      alertBanner.textContent = msg;
+      alertBanner.classList.remove("hidden");
+    }
+
+    function hideBanner() {
+      alertBanner.classList.add("hidden");
+    }
+
+    async function checkHealth() {
+      try {
+        const res = await fetch("/api/health");
+        const data = await res.json();
+        modeBadge.textContent = data.live_credentials
+          ? "🟢 Live LLM + Tavily Ready"
+          : "🟡 Demo Mode (Set API Keys)";
+      } catch {
+        modeBadge.textContent = "🔴 API Offline";
+      }
+    }
+
+    topicInput.addEventListener("input", () => {
+      if (executeBtn.disabled) return;
+      setSystemState(topicInput.value.trim() ? "typing" : "idle");
+    });
+
+    function renderLogTab() {
+      if (!currentOutput) return;
+      if (activeTab === "scout") logContent.textContent = currentOutput.search_result || "";
+      else if (activeTab === "dom") logContent.textContent = currentOutput.scraped_content || "";
+      else logContent.textContent = currentOutput.feedback || "";
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        renderLogTab();
+      });
+    });
+
+    async function loadAudio(reportText) {
+      audioWrapper.classList.add("hidden");
+      try {
+        const res = await fetch("/api/audio", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: reportText }),
+        });
+        if (!res.ok) return;
+        const blob = await res.blob();
+        audioPlayer.src = URL.createObjectURL(blob);
+        audioWrapper.classList.remove("hidden");
+      } catch {
+        // Audio optional
+      }
+    }
+
+    async function renderMermaid(diagramCode) {
+      if (!diagramCode || !window.mermaid) {
+        mermaidBox.textContent = diagramCode || "";
+        return;
+      }
+      try {
+        const { svg } = await mermaid.render("argusDiagram_" + Date.now(), diagramCode);
+        mermaidBox.innerHTML = svg;
+      } catch {
+        mermaidBox.textContent = diagramCode;
+      }
+    }
+
+    executeBtn.addEventListener("click", async () => {
+      const topic = topicInput.value.trim();
+      if (!topic) {
+        showBanner("⚠️ Please enter a valid research target before executing.", "warn");
+        return;
+      }
+      hideBanner();
+      setSystemState("searching");
+      executeBtn.disabled = true;
+      executeBtn.textContent = "⚡ Multi-Agent Intelligence Engine processing...";
+
+      try {
+        const res = await fetch("/api/research", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ topic }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Execution failed.");
+
+        currentOutput = data;
+        setSystemState("complete");
+        const modeNote = data.mode === "live" ? "Live Multi-Agent" : "Simulated Fallback";
+        successBanner.textContent = `🎉 Task completed in ${data.runtime_seconds} seconds! (${modeNote})`;
+
+        const shareText = encodeURIComponent(`👁️ Argus AI Executive Report: '${topic}'\n\nGenerated autonomously in real-time.`);
+        const shareUrl = encodeURIComponent(window.location.href);
+        document.getElementById("waLink").href = `https://api.whatsapp.com/send?text=${shareText}%20${shareUrl}`;
+        document.getElementById("twLink").href = `https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`;
+        document.getElementById("liLink").href = `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`;
+
+        reportPanel.innerHTML = window.marked
+          ? marked.parse(data.report || "")
+          : `<pre>${data.report || ""}</pre>`;
+
+        await renderMermaid(data.diagram);
+        renderLogTab();
+        chatMessages.innerHTML = "";
+        resultContainer.classList.remove("hidden");
+        loadAudio(data.report || "");
+      } catch (err) {
+        setSystemState("idle");
+        showBanner(`Execution Error: ${err.message}`, "error");
+      } finally {
+        executeBtn.disabled = false;
+        executeBtn.textContent = "🚀 Execute Argus AI Swarm";
+      }
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      if (!currentOutput) return;
+      const blob = new Blob([currentOutput.report || ""], { type: "text/markdown" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "argus_report.md";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      currentOutput = null;
+      topicInput.value = "";
+      resultContainer.classList.add("hidden");
+      chatMessages.innerHTML = "";
+      hideBanner();
+      setSystemState("idle");
+    });
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const question = chatInput.value.trim();
+      if (!question || !currentOutput) return;
+
+      const userDiv = document.createElement("div");
+      userDiv.className = "chat-msg chat-user";
+      userDiv.textContent = question;
+      chatMessages.appendChild(userDiv);
+      chatInput.value = "";
+
+      const assistantDiv = document.createElement("div");
+      assistantDiv.className = "chat-msg chat-assistant";
+      assistantDiv.textContent = "Thinking...";
+      chatMessages.appendChild(assistantDiv);
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            topic: currentOutput.topic,
+            report: currentOutput.report,
+            question,
+          }),
+        });
+        const data = await res.json();
+        assistantDiv.innerHTML = window.marked ? marked.parse(data.answer || "") : (data.answer || "");
+      } catch (err) {
+        assistantDiv.textContent = `Error: ${err.message}`;
+      }
+    });
+
+    checkHealth();
+  </script>
+</body>
+</html>

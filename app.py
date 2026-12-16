@@ -30,8 +30,11 @@ if "chat_history" not in st.session_state:
 # Fast Research Pipeline Engine
 # ---------------------------------------------------------
 try:
-    from pipeline import run_research_pipeline
+    from pipeline import run_followup, run_research_pipeline
 except Exception:
+    def run_followup(topic, report, question):
+        return {"answer": f"Based on the **{topic}** report: '{question}' aligns with the synthesized findings.", "mode": "demo"}
+
     def run_research_pipeline(topic):
         time.sleep(0.4)
         
@@ -473,7 +476,7 @@ def render_sidebar():
 # ---------------------------------------------------------
 def render_share_buttons(topic):
     encoded_text = urllib.parse.quote(f"👁️ Argus AI Executive Report: '{topic}'\n\nGenerated autonomously in real-time.")
-    encoded_url = urllib.parse.quote("https://your-app-url.streamlit.app")
+    encoded_url = urllib.parse.quote("https://github.com/tauhidxkingz/ARGUS-AI")
     
     whatsapp_url = f"https://api.whatsapp.com/send?text={encoded_text}%20{encoded_url}"
     twitter_url = f"https://twitter.com/intent/tweet?text={encoded_text}&url={encoded_url}"
@@ -632,7 +635,8 @@ def main():
                 st.markdown(user_query)
 
             with st.chat_message("assistant"):
-                response = f"Based on the **{active_topic}** report: '{user_query}' aligns with the synthesized findings."
+                followup = run_followup(active_topic, report_text, user_query)
+                response = followup.get("answer", "")
                 st.markdown(response)
                 st.session_state.chat_history.append({"role": "assistant", "content": response})
 
